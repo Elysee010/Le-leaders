@@ -89,6 +89,23 @@
         .nav-link-custom:hover {
             color: #facc15 !important;
         }
+        .payment-icons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .payment-icons img {
+            height: 30px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            border-radius: 4px;
+            padding: 2px;
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .payment-icons img:hover {
+            transform: scale(1.1);
+            opacity: 0.9;
+        }
 
         /* Hero section */
         .hero-section {
@@ -727,6 +744,16 @@
             transform: translateY(-2px);
         }
 
+        /* Payment methods section */
+        .payment-methods img {
+            height: 30px;
+            margin: 0 10px;
+            transition: transform 0.3s ease;
+        }
+        .payment-methods img:hover {
+            transform: scale(1.1);
+        }
+
         /* Responsive adjustments */
         @media (max-width: 768px) {
             .hero-section {
@@ -787,6 +814,9 @@
             .accordion-body {
                 font-size: 0.9rem;
             }
+            .payment-icons img {
+                height: 25px;
+            }
         }
     </style>
 </head>
@@ -796,13 +826,13 @@
         <div class="spinner"></div>
     </div>
 
-    <!-- Barre de navigation modifiée -->
+    <!-- Barre de navigation avec moyens de paiement -->
     <nav class="navbar navbar-expand-lg navbar-custom">
         <div class="container">
             <a class="navbar-brand-custom" href="#">
                 <img src="/images/logo.png" alt="Logo" width="40">
                 <span>BÉNIN LEADERS</span>
-                <small style="color: #facc15; margin-left: 10px;">WF/B/R CIGBN</small>
+
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -813,16 +843,26 @@
                         <a class="nav-link nav-link-custom active" href="/home">Accueil</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link nav-link-custom" href="/services">Nos Services</a>
+                        <a class="nav-link nav-link-custom" href="/services">Services</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link nav-link-custom" href="/packs">Packs Tout-en-un</a>
+                        <a class="nav-link nav-link-custom" href="/packs">Packs</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link nav-link-custom" href="/gallery">Galerie</a>
                     </li>
+                     <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="/about">Apropos</a>
+                    </li>
                 </ul>
-                <div class="ms-4 d-flex">
+                <div class="ms-4 d-flex align-items-center">
+                    <div class="payment-icons me-3">
+                        <a href="/payment-form"><img src="/images/mtn.jpeg" alt="MTN"></a>
+                        <a href="/payment-form"><img src="/images/moov.png" alt="Moov"></a>
+                        <a href="/payment-form"><img src="/images/celtis.png" alt="Celtis"></a>
+                        <a href="/payment-paypal"><img src="/images/paypal.jpeg" alt="PayPal"></a>
+                        <a href="/payment-visa"><img src="/images/visa.jpeg" alt="Visa"></a>
+                    </div>
                     <a href="tel:+229XXXXXXX" class="nav-link-custom me-3"><i class="fas fa-phone"></i></a>
                     <a href="https://wa.me/229XXXXXXX" target="_blank" class="nav-link-custom me-3"><i class="fab fa-whatsapp"></i></a>
                     <a href="https://facebook.com" target="_blank" class="nav-link-custom"><i class="fab fa-facebook-f"></i></a>
@@ -897,7 +937,7 @@
                             <h3>Pack Essentiel</h3>
                         </div>
                         <div class="card-body">
-                            <p class="price text-primary">500,000 FCFA</p>
+                            <p class="price text-primary" data-price-fcfa="500000">500,000 FCFA</p>
                             <p class="duration">5 jours</p>
                             <ul class="features">
                                 <li>Visites touristiques basiques</li>
@@ -916,7 +956,7 @@
                             <h3>Pack Avancé</h3>
                         </div>
                         <div class="card-body">
-                            <p class="price text-primary">800,000 FCFA</p>
+                            <p class="price text-primary" data-price-fcfa="800000">800,000 FCFA</p>
                             <p class="duration">7 jours</p>
                             <ul class="features">
                                 <li>Visites touristiques étendues</li>
@@ -935,7 +975,7 @@
                             <h3>Pack Premium</h3>
                         </div>
                         <div class="card-body">
-                            <p class="price text-primary">1,200,000 FCFA</p>
+                            <p class="price text-primary" data-price-fcfa="1200000">1,200,000 FCFA</p>
                             <p class="duration">10 jours</p>
                             <ul class="features">
                                 <li>Visites touristiques premium</li>
@@ -954,7 +994,7 @@
                             <h3>Pack Or</h3>
                         </div>
                         <div class="card-body">
-                            <p class="price text-warning">1,500,000 FCFA</p>
+                            <p class="price text-warning" data-price-fcfa="1500000">1,500,000 FCFA</p>
                             <p class="duration">12 jours</p>
                             <ul class="features">
                                 <li>Toutes visites exclusives</li>
@@ -970,49 +1010,7 @@
         </div>
     </section>
 
-    <!-- À propos de nous -->
-    <section class="about-section bg-white">
-        <div class="container">
-            <h2 class="text-center mb-5 fw-bold section-title animate__animated animate__fadeIn">À Propos de Nous</h2>
-            <div class="row align-items-center">
-                <div class="col-md-6 about-text animate__animated animate__fadeInLeft" style="animation-delay: 0.2s;">
-                    <h3 class="fw-bold mb-3" style="color: #1e40af;">Votre Partenaire pour un Bénin Inoubliable</h3>
-                    <p class="lead">Fondée en 2020, Bénin Leaders est une agence dédiée à la création de séjours d’exception au cœur du Bénin. Notre mission est de révéler la richesse culturelle et naturelle du pays à travers des expériences touristiques uniques, des hébergements haut de gamme et des solutions de mobilité adaptées.</p>
-                    <p>Avec une équipe d’experts passionnés et des partenariats stratégiques, nous offrons un service client irréprochable, garantissant confort et sérénité à chaque étape de votre voyage.</p>
-                    <a href="#Contactez-nous" class="btn btn-about mt-4">Nous Contacter</a>
-                </div>
-                <div class="col-md-6 animate__animated animate__fadeInRight" style="animation-delay: 0.4s;">
-                    <div class="about-img-wrapper">
-                        <img src="/images/about.jpeg" alt="À propos de nous" class="about-img">
-                        <div class="about-badge">
-                            <h5 class="mb-0">Depuis 2020</h5>
-                            <p class="mb-0 small">Au service du tourisme béninois</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-5 g-4">
-                <div class="col-md-4 animate__animated animate__fadeInUp" style="animation-delay: 0.6s;">
-                    <div class="stats-card">
-                        <h3>500+</h3>
-                        <p>Clients Satisfaits</p>
-                    </div>
-                </div>
-                <div class="col-md-4 animate__animated animate__fadeInUp" style="animation-delay: 0.8s;">
-                    <div class="stats-card">
-                        <h3>50+</h3>
-                        <p>Destinations Uniques</p>
-                    </div>
-                </div>
-                <div class="col-md-4 animate__animated animate__fadeInUp" style="animation-delay: 1s;">
-                    <div class="stats-card">
-                        <h3>24/7</h3>
-                        <p>Support Client</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+
 
     <!-- Destinations populaires -->
     <section class="destinations-section py-5 bg-light">
@@ -1129,7 +1127,7 @@
                 <div class="col-md-6 animate__animated animate__fadeInLeft" style="animation-delay: 0.2s;">
                     <div class="contact-form h-100">
                         <h4 class="fw-bold mb-4">Envoyez-nous un message</h4>
-                        <form id="contactForm">
+                        <div>
                             <div class="mb-3">
                                 <label for="name" class="form-label">Nom complet</label>
                                 <input type="text" class="form-control" id="name" placeholder="Votre nom" required>
@@ -1143,7 +1141,7 @@
                                 <textarea class="form-control" id="message" rows="4" placeholder="Votre message" required></textarea>
                             </div>
                             <button type="submit" class="btn btn-primary-custom w-100">Envoyer <i class="fas fa-paper-plane ms-2"></i></button>
-                        </form>
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-6 animate__animated animate__fadeInRight" style="animation-delay: 0.4s;">
@@ -1223,7 +1221,7 @@
                                     </h2>
                                     <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
                                         <div class="accordion-body">
-                                            Nous acceptons les paiements par Mobile Money (MTN, Moov), cartes bancaires (Visa, Mastercard) et virement bancaire.
+                                            Nous acceptons les paiements par Mobile Money (MTN, Moov, Celtis), cartes bancaires (Visa, Mastercard) et PayPal selon votre localisation.
                                         </div>
                                     </div>
                                 </div>
@@ -1261,7 +1259,7 @@
         </div>
     </section>
 
-    <!-- Testimonial Section Modifiée -->
+    <!-- Testimonial Section -->
     <section class="py-5 bg-light position-relative testimonial-section">
         <div class="container">
             <div class="text-center mb-5">
@@ -1339,13 +1337,10 @@
     </section>
 
     <!-- Payment Methods -->
-    <section class="py-4 bg-white">
+    <section class="py-4 bg-white payment-methods">
         <div class="container">
-            <div class="d-flex justify-content-center gap-4">
-                <img src="/images/mtn.jpeg" alt="MTN" height="30">
-                <img src="/images/moov.png" alt="Moov" height="30">
-                <img src="/images/paypal.jpeg" alt="PayPal" height="30">
-                <img src="/images/visa.jpeg" alt="Visa" height="30">
+            <div class="d-flex justify-content-center gap-4" id="paymentMethodsFooter">
+                <!-- Les moyens de paiement seront remplis dynamiquement via JavaScript -->
             </div>
         </div>
     </section>
@@ -1357,7 +1352,7 @@
                 <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
                     <div class="d-flex align-items-center mb-3">
                         <span class="logo-text fs-3 fw-bold">BÉNIN LEADERS</span>
-                        <small class="ms-2 text-warning">WF/B/R CIGBN</small>
+                        
                     </div>
                     <p class="text-muted">
                         Votre partenaire de confiance pour des séjours organisés au Bénin.
@@ -1426,101 +1421,237 @@
     </footer>
 
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // Loader
-        window.addEventListener('load', () => {
-            const loader = document.getElementById('loader');
-            loader.style.opacity = '0';
-            setTimeout(() => {
-                loader.style.display = 'none';
-            }, 500);
-        });
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Loader
+window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    if (loader) {
+        loader.style.opacity = '0';
+        setTimeout(() => {
+            loader.style.display = 'none';
+        }, 500);
+    }
+});
 
-        // Sticky navbar
-        window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar-custom');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
+// Sticky navbar
+window.addEventListener('scroll', () => {
+    const navbar = document.querySelector('.navbar-custom');
+    if (navbar) {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    }
+});
 
-        // Gestion des commentaires
-        document.getElementById('commentForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const commentText = document.getElementById('commentText').value;
-            const userName = document.getElementById('userName').value;
-            const userEmail = document.getElementById('userEmail').value;
-            const rating = document.querySelector('input[name="rating"]:checked')?.value || 'Non noté';
+// Gestion des commentaires
+const commentForm = document.getElementById('commentForm');
+if (commentForm) {
+    commentForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const commentText = document.getElementById('commentText').value;
+        const userName = document.getElementById('userName').value;
+        const userEmail = document.getElementById('userEmail').value;
+        const rating = document.querySelector('input[name="rating"]:checked')?.value || 'Non noté';
 
-            if (commentText && userName) {
-                const commentHTML = `
-                    <div class="col-md-8 mb-4 animate__animated animate__fadeIn">
-                        <div class="card border-0 shadow-sm">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between mb-2">
-                                    <h5 class="mb-0">${userName}</h5>
-                                    <div class="text-warning">
-                                        ${rating !== 'Non noté' ?
-                                            Array.from({length: rating}, (_, i) => `<i class="fas fa-star"></i>`).join('') :
-                                            'Non noté'}
-                                    </div>
+        if (commentText && userName) {
+            const commentHTML = `
+                <div class="col-md-8 mb-4 animate__animated animate__fadeIn">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <h5 class="mb-0">${userName}</h5>
+                                <div class="text-warning">
+                                    ${rating !== 'Non noté' ?
+                                        Array.from({length: rating}, (_, i) => `<i class="fas fa-star"></i>`).join('') :
+                                        'Non noté'}
                                 </div>
-                                <p class="testimonial-quote mb-2">"${commentText}"</p>
-                                ${userEmail ? `<small class="text-muted">${userEmail}</small>` : ''}
                             </div>
+                            <p class="testimonial-quote mb-2">"${commentText}"</p>
+                            ${userEmail ? `<small class="text-muted">${userEmail}</small>` : ''}
                         </div>
                     </div>
-                `;
-                document.getElementById('commentsList').insertAdjacentHTML('afterbegin', commentHTML);
-                this.reset();
-                const alertDiv = document.createElement('div');
-                alertDiv.className = 'alert alert-success alert-dismissible fade show text-center';
-                alertDiv.style.position = 'fixed';
-                alertDiv.style.top = '20px';
-                alertDiv.style.left = '50%';
-                alertDiv.style.transform = 'translateX(-50%)';
-                alertDiv.style.zIndex = '1100';
-                alertDiv.innerHTML = `
-                    Merci pour votre commentaire !
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                `;
-                document.body.appendChild(alertDiv);
-                setTimeout(() => {
-                    const bsAlert = new bootstrap.Alert(alertDiv);
-                    bsAlert.close();
-                }, 3000);
-            }
-        });
+                </div>
+            `;
+            document.getElementById('commentsList').insertAdjacentHTML('afterbegin', commentHTML);
+            this.reset();
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-success alert-dismissible fade show text-center';
+            alertDiv.style.position = 'fixed';
+            alertDiv.style.top = '20px';
+            alertDiv.style.left = '50%';
+            alertDiv.style.transform = 'translateX(-50%)';
+            alertDiv.style.zIndex = '1100';
+            alertDiv.innerHTML = `
+                Merci pour votre commentaire !
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+            document.body.appendChild(alertDiv);
+            setTimeout(() => {
+                const bsAlert = new bootstrap.Alert(alertDiv);
+                bsAlert.close();
+            }, 3000);
+        }
+    });
+}
 
-        // Gestion du formulaire de contact
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = this.querySelector('#name').value;
-            const email = this.querySelector('#email').value;
-            const message = this.querySelector('#message').value;
-            if (name && email && message) {
-                const alertDiv = document.createElement('div');
-                alertDiv.className = 'alert alert-success alert-dismissible fade show text-center';
-                alertDiv.style.position = 'fixed';
-                alertDiv.style.top = '20px';
-                alertDiv.style.left = '50%';
-                alertDiv.style.transform = 'translateX(-50%)';
-                alertDiv.style.zIndex = '1100';
-                alertDiv.innerHTML = `
-                    Merci pour votre message, ${name} ! Nous vous répondrons bientôt.
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                `;
-                document.body.appendChild(alertDiv);
-                this.reset();
-                setTimeout(() => {
-                    const bsAlert = new bootstrap.Alert(alertDiv);
-                    bsAlert.close();
-                }, 3000);
+// Gestion du formulaire de contact
+const contactForm = document.querySelector('.contact-form form');
+if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = this.querySelector('#name').value;
+        const email = this.querySelector('#email').value;
+        const message = this.querySelector('#message').value;
+        if (name && email && message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-success alert-dismissible fade show text-center';
+            alertDiv.style.position = 'fixed';
+            alertDiv.style.top = '20px';
+            alertDiv.style.left = '50%';
+            alertDiv.style.transform = 'translateX(-50%)';
+            alertDiv.style.zIndex = '1100';
+            alertDiv.innerHTML = `
+                Merci pour votre message, ${name} ! Nous vous répondrons bientôt.
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+            document.body.appendChild(alertDiv);
+            this.reset();
+            setTimeout(() => {
+                const bsAlert = new bootstrap.Alert(alertDiv);
+                bsAlert.close();
+            }, 3000);
+        }
+    });
+}
+
+// Gestion de la géolocalisation et conversion des prix
+async function fetchUserCountry() {
+    try {
+        const response = await fetch('https://ipapi.co/json/');
+        const data = await response.json();
+        return data.country_code;
+    } catch (error) {
+        console.error('Erreur lors de la récupération du pays:', error);
+        return 'BJ'; // Par défaut, Bénin
+    }
+}
+
+// Configuration des devises et moyens de paiement par pays
+const currencyConfig = {
+    'FR': { currency: 'EUR', rate: 0.001524, symbol: '€', paymentMethods: ['paypal', 'visa'] },
+    'US': { currency: 'USD', rate: 0.001667, symbol: '$', paymentMethods: ['paypal', 'visa'] },
+    'NG': { currency: 'NGN', rate: 2.5, symbol: '₦', paymentMethods: ['mtn', 'visa', 'paypal'] },
+    'BJ': { currency: 'XOF', rate: 1, symbol: 'FCFA', paymentMethods: ['mtn', 'moov', 'celtis', 'paypal', 'visa'] },
+    'TG': { currency: 'XOF', rate: 1, symbol: 'FCFA', paymentMethods: ['mtn', 'moov', 'paypal', 'visa'] },
+    'GH': { currency: 'GHS', rate: 0.025, symbol: 'GH₵', paymentMethods: ['mtn', 'visa', 'paypal'] },
+    'default': { currency: 'USD', rate: 0.001667, symbol: '$', paymentMethods: ['paypal', 'visa'] }
+};
+
+// Configuration des moyens de paiement avec leurs images et routes
+const paymentMethodsConfig = {
+    'mtn': { name: 'MTN', image: '/images/mtn.jpeg', route: '/payment-form' },
+    'moov': { name: 'Moov', image: '/images/moov.png', route: '/payment-form' },
+    'celtis': { name: 'Celtis', image: '/images/celtis.png', route: '/payment-form' },
+    'paypal': { name: 'PayPal', image: '/images/paypal.jpeg', route: '/payment-paypal' },
+    'visa': { name: 'Visa', image: '/images/visa.jpeg', route: '/payment-visa' }
+};
+
+// Fonction pour formater les prix
+function formatPrice(price, currency, symbol) {
+    return `${(price * currencyConfig[currency].rate).toFixed(2)} ${symbol}`;
+}
+
+// Mettre à jour les prix et moyens de paiement en fonction du pays
+async function updateContentBasedOnCountry() {
+    const countryCode = await fetchUserCountry();
+    const config = currencyConfig[countryCode] || currencyConfig['default'];
+
+    // Mettre à jour les prix des packs
+    const priceElements = document.querySelectorAll('.pack-card .price');
+    if (priceElements.length > 0) {
+        priceElements.forEach(priceElement => {
+            const priceInFCFA = parseFloat(priceElement.getAttribute('data-price-fcfa'));
+            if (!isNaN(priceInFCFA)) {
+                priceElement.textContent = formatPrice(priceInFCFA, countryCode, config.symbol);
             }
         });
-    </script>
+    }
+
+    // Mettre à jour les moyens de paiement dans le footer
+    const paymentMethodsFooter = document.getElementById('paymentMethodsFooter');
+    if (paymentMethodsFooter) {
+        paymentMethodsFooter.innerHTML = '';
+        config.paymentMethods.forEach(method => {
+            const methodConfig = paymentMethodsConfig[method];
+            if (methodConfig) {
+                const a = document.createElement('a');
+                a.href = `${methodConfig.route}?method=${method}&pack_id=essentiel&amount=500000&currency=${config.currency}`;
+                a.className = 'payment-method-link';
+                a.setAttribute('data-method', method);
+                const img = document.createElement('img');
+                img.src = methodConfig.image;
+                img.alt = methodConfig.name;
+                img.height = 30;
+                img.className = 'payment-method';
+                a.appendChild(img);
+                paymentMethodsFooter.appendChild(a);
+            }
+        });
+    }
+
+    // Mettre à jour les moyens de paiement dans la navbar
+    const paymentIcons = document.querySelector('.payment-icons');
+    if (paymentIcons) {
+        paymentIcons.innerHTML = '';
+        config.paymentMethods.forEach(method => {
+            const methodConfig = paymentMethodsConfig[method];
+            if (methodConfig) {
+                const a = document.createElement('a');
+                a.href = `${methodConfig.route}?method=${method}&pack_id=essentiel&amount=500000&currency=${config.currency}`;
+                a.className = 'payment-method-link';
+                a.setAttribute('data-method', method);
+                const img = document.createElement('img');
+                img.src = methodConfig.image;
+                img.alt = methodConfig.name;
+                img.height = 30;
+                a.appendChild(img);
+                paymentIcons.appendChild(a);
+            }
+        });
+    }
+
+    // Mettre à jour les boutons de réservation des packs
+    const packButtons = document.querySelectorAll('.pack-card .btn');
+    if (packButtons.length > 0) {
+        packButtons.forEach(button => {
+            const packCard = button.closest('.pack-card');
+            const priceElement = packCard.querySelector('.price');
+            const packHeader = packCard.querySelector('.card-header h3');
+            const packId = packHeader ? packHeader.textContent.toLowerCase().replace('pack ', '') : 'essentiel';
+            const amount = priceElement ? parseFloat(priceElement.getAttribute('data-price-fcfa')) : 500000;
+
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const method = 'mtn'; // Par défaut, peut être modifié pour permettre un choix
+                const methodConfig = paymentMethodsConfig[method];
+                const url = `${methodConfig.route}?method=${method}&pack_id=${packId}&amount=${amount}&currency=${config.currency}`;
+                console.log('Redirection vers:', url);
+                window.location.href = url;
+            });
+        });
+    }
+}
+
+// Exécuter la mise à jour du contenu au chargement de la page
+document.addEventListener('DOMContentLoaded', () => {
+    console.log('Page chargée, exécution de updateContentBasedOnCountry');
+    updateContentBasedOnCountry();
+});
+</script>
+
+
 </body>
 </html>
